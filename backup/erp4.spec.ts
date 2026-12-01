@@ -6,8 +6,8 @@ test('My first recorded test ', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Password' }).fill('master');
   await page.getByRole('button', { name: 'Login' }).click();
   await page.pause();
-});
-
-test('My second one', async({page}) => {
-  console.log("Testing purpose")
+  let pageTitle = await page.title();
+  console.log(pageTitle);
+  await expect(page).toHaveURL(/dashboard/);
+  await expect(pageTitle).toBe('Dashboard « Stock Accounting');
 });
